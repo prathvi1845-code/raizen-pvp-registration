@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAIZEN SMP | PvP FFA Registration</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--red:#f04444;--red2:#a91f2b;--text:#f5f7fb;--muted:#a8b0bf;--line:#283141}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3b1018 0,#11131b 38%,var(--bg) 75%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;background:#090b10aa}
+.logo{font-weight:900;letter-spacing:2px;font-size:22px}.logo span{color:var(--red)}
+.admin-open{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:9px;cursor:pointer}
+main{width:min(960px,92%);margin:44px auto}.hero{text-align:center;margin-bottom:28px}.tag{display:inline-block;color:#ff7777;border:1px solid #7f2730;background:#3a121a;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1.5px}
+h1{font-size:clamp(34px,7vw,58px);margin:16px 0 8px;line-height:1.03}h1 span{color:var(--red)}.sub{color:var(--muted);margin:0}
+.prize{margin:24px auto 0;display:inline-flex;gap:12px;align-items:center;background:linear-gradient(120deg,#28131a,#171b27);border:1px solid #77303a;padding:12px 20px;border-radius:14px}.prize b{font-size:24px;color:#ffd36b}.prize small{display:block;color:var(--muted);text-align:left}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:28px}.card{background:linear-gradient(145deg,#171d29,#10141d);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 45px #0005}
+h2{font-size:20px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;color:#dce1ea;margin:17px 0 7px}input,select{width:100%;background:#0b0f17;border:1px solid #303b4d;color:white;padding:13px;border-radius:9px;outline:none}input:focus,select:focus{border-color:var(--red)}
+button.primary{width:100%;margin-top:20px;border:0;border-radius:10px;padding:14px;background:linear-gradient(100deg,var(--red2),var(--red));color:white;font-weight:800;font-size:15px;cursor:pointer}
+.stat{font-size:42px;font-weight:900;margin:8px 0;color:#fff}.stat span{color:var(--red)}.info{padding:14px 0;border-bottom:1px solid var(--line)}.info:last-child{border:0}.info strong{display:block;margin-bottom:5px}.status{color:#73e0a1;font-size:12px;font-weight:bold}
+.notice{margin-top:14px;padding:12px;border-radius:9px;background:#101d1a;color:#9ce8bd;font-size:13px;display:none}
+.admin{display:none;margin-top:18px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.secondary{border:1px solid var(--line);background:#171e2b;color:#fff;border-radius:8px;padding:9px 12px;cursor:pointer}.table-wrap{overflow:auto;margin-top:15px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#ff9292}
+footer{text-align:center;color:#717b8c;font-size:12px;padding:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main{margin:30px auto}.card{padding:19px}header{padding:17px 4%}}
+</style>
+</head>
+<body>
+<header><div class="logo">RAIZEN <span>SMP</span></div></header>
+<main>
+<section class="hero">
+ <div class="tag">OFFICIAL TOURNAMENT REGISTRATION</div>
+ <h1>PVP <span>FFA</span><br>TOURNAMENT</h1>
+ <p class="sub">Step into the arena. Fight for the win.</p>
+ <div class="prize"><div style="font-size:27px">🏆</div><div><small>WINNER REWARD</small><b>₹500 INR</b></div></div>
+</section>
+<div class="grid">
+ <section class="card">
+  <h2>Player Registration</h2><p class="muted">Enter your details carefully. Use your correct Minecraft IGN.</p>
+  <form id="regForm">
+   <label for="ign">Minecraft Username (IGN) *</label><input id="ign" maxlength="32" required placeholder="Enter your Minecraft username">
+   <label for="discord">Discord Username *</label><input id="discord" maxlength="60" required placeholder="username">
+   <label for="edition">Minecraft Edition *</label><select id="edition" required><option value="">Select edition</option><option>Java</option><option>Bedrock</option><option>Both</option></select>
+   <button class="primary" type="submit">REGISTER NOW ⚔</button>
+  </form>
+  <div id="notice" class="notice"></div>
+ </section>
+ <aside class="card">
+  <h2>Event Information</h2><div class="info"><strong>⚔️ Event Mode</strong><span class="muted">Free For All (FFA)</span></div>
+  <div class="info"><strong>🎮 Server</strong><span class="muted">RAIZEN SMP</span></div>
+  <div class="info"><strong>🏆 Winner Prize</strong><span class="muted">₹500 INR</span></div>
+  <div class="info"><strong>📋 Registration</strong><span class="status" id="publicStatus">OPEN</span></div>
+  <div class="info"><strong>🔒 Registration storage</strong><span class="muted">Securely submitted to the RAIZEN SMP Firebase database.</span></div>
+ </aside>
+</div>
+</main>
+<footer>RAIZEN SMP • PvP FFA Tournament</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getFirestore, collection, addDoc, doc, getDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC2EDdN6vHRpOLOQPxSg4efJrPJ7-QB5Hg",
+  authDomain: "raizen-smp.firebaseapp.com",
+  projectId: "raizen-smp",
+  storageBucket: "raizen-smp.firebasestorage.app",
+  messagingSenderId: "606019082423",
+  appId: "1:606019082423:web:c2fb152f2c0d9364af1532",
+  measurementId: "G-15D25NLM35"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.getElementById("regForm");
+const notice = document.getElementById("notice");
+const submitButton = form.querySelector('button[type="submit"]');
+const statusLabel = document.getElementById("publicStatus");
+let registrationOpen = false;
+
+function showNotice(message, isError = false) {
+  notice.textContent = message;
+  notice.style.display = "block";
+  notice.style.background = isError ? "#2a1518" : "#101d1a";
+  notice.style.color = isError ? "#ffaaaa" : "#9ce8bd";
+}
+
+async function loadRegistrationStatus() {
+  statusLabel.textContent = "CHECKING...";
+  submitButton.disabled = true;
+  submitButton.style.opacity = "0.6";
+
+  try {
+    const settingsRef = doc(db, "registration", "settings");
+    const settingsSnap = await getDoc(settingsRef);
+
+    if (!settingsSnap.exists()) {
+      throw new Error("The registration/settings document was not found.");
+    }
+
+    registrationOpen = settingsSnap.data().registrationOpen === true;
+    statusLabel.textContent = registrationOpen ? "OPEN" : "CLOSED";
+    statusLabel.style.color = registrationOpen ? "#73e0a1" : "#ff7777";
+    submitButton.disabled = !registrationOpen;
+    submitButton.style.opacity = registrationOpen ? "1" : "0.6";
+    if (!registrationOpen) {
+      showNotice("Registration is currently closed.", true);
+    }
+  } catch (error) {
+    console.error("Could not load registration settings:", error);
+    statusLabel.textContent = "UNAVAILABLE";
+    statusLabel.style.color = "#ff7777";
+    showNotice("Could not check registration status. Please try again later.", true);
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!registrationOpen) {
+    showNotice("Registration is currently closed or unavailable.", true);
+    return;
+  }
+
+  const ign = document.getElementById("ign").value.trim();
+  const discord = document.getElementById("discord").value.trim();
+  const edition = document.getElementById("edition").value;
+
+  if (!ign || !discord || !edition) {
+    showNotice("Please complete all fields.", true);
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING...";
+  try {
+    await addDoc(collection(db, "registration"), {
+      ign,
+      discord,
+      edition,
+      createdAt: serverTimestamp()
+    });
+
+    form.reset();
+    showNotice("Registration submitted successfully! Your details have been saved.");
+  } catch (error) {
+    console.error("Registration submission failed:", error);
+    showNotice("Could not submit your registration. Please try again.", true);
+  } finally {
+    submitButton.textContent = "REGISTER NOW ⚔";
+    submitButton.disabled = !registrationOpen;
+  }
+});
+
+loadRegistrationStatus();
+</script>
+</body></html>
